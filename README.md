@@ -37,7 +37,7 @@ The central proposition is that **autonomy must be conditional on verifiability 
 | Author | Parth Jitendra Angare |
 | Date | December 2026 |
 | Type | Theoretical and methodological research manuscript |
-| PDF | Target path: `research/AFPI_Research_Paper_Parth_Angare.pdf` — upload pending |
+| PDF | Target path: `research/AFPI_Research_Paper_Parth_Angare.pdf` |
 | DOI / arXiv identifier | Not yet supplied |
 
 ### Abstract summary
