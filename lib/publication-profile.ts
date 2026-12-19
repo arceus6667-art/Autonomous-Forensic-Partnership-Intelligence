@@ -49,7 +49,7 @@ export const book = {
   title: 'Beyond Assistance',
   subtitle: 'The Mathematics of Trust and the Rise of Autonomous Forensic Intelligence',
   author: researcher.name,
-  releaseAt: '2027-01-01T00:00:00+05:30',
+  releaseAt: '2027-02-01T00:00:00+05:30',
   timeZone: 'Asia/Kolkata',
   description: 'How can a forensic examiner trust an operation carried out by a computational partner? This book develops the mathematical and procedural ideas behind AFPI, from evidence integrity and provenance to uncertainty, independent verification, and the points at which human judgment must take over.',
   cover: { front: '', back: '' },

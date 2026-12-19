@@ -3,10 +3,10 @@ import { test } from 'node:test';
 import { book, bookAsset, collaboration, collaborationLink, ecosystem, launchDate, launchNumbers, platforms, publicationPlatformLink } from '../lib/publication-profile.ts';
 import { availableBookResource } from '../lib/book-assets.ts';
 
-test('book launch is bound to 18:30 UTC on December 31 and 00:00 IST on January 1', () => {
-  const boundary = Date.parse('2026-12-31T18:30:00Z');
+test('book launch is bound to 18:30 UTC on January 31 and 00:00 IST on February 1', () => {
+  const boundary = Date.parse('2027-01-31T18:30:00Z');
   assert.equal(Date.parse(book.releaseAt), boundary);
-  assert.equal(launchDate(book.releaseAt, book.timeZone), 'January 1, 2027');
+  assert.equal(launchDate(book.releaseAt, book.timeZone), 'February 1, 2027');
   assert.deepEqual(launchNumbers(book.releaseAt, boundary - 90_061_000), { released: false, units: [1, 1, 1, 1] });
   assert.deepEqual(launchNumbers(book.releaseAt, boundary - 1), { released: false, units: [0, 0, 0, 1] });
   assert.deepEqual(launchNumbers(book.releaseAt, boundary), { released: true, units: [0, 0, 0, 0] });

@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { bookReleaseSource, bookReleaseStatus, deliverBook } from '../lib/book-release.ts';
 import { securityHeaders } from '../lib/http-headers.ts';
+import { book } from '../lib/publication-profile.ts';
 
-const releaseAt = '2027-01-01T00:00:00+05:30';
+const { releaseAt } = book;
 const boundary = Date.parse(releaseAt);
 const base = { releaseAt, privateBlobUrl: '', externalUrl: '', externalVerified: false };
 const fixture = { ...base, privateBlobUrl: 'https://sample.private.blob.vercel-storage.com/publication.pdf', privateBlobToken: 'fixture-key' };
@@ -21,7 +22,7 @@ test('server refuses all prelaunch delivery and never contacts the private store
 });
 
 test('launch switch is exact across published offsets, with no delivery for missing content', async () => {
-  const offset = Date.parse('2026-12-31T10:30:00-08:00');
+  const offset = Date.parse('2027-01-31T10:30:00-08:00');
   assert.equal(boundary, offset);
   assert.equal(bookReleaseSource(external, offset - 1).state, 'scheduled');
   assert.equal(bookReleaseSource(external, offset).state, 'ready');

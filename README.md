@@ -55,7 +55,7 @@ The site uses Next.js App Router, React, TypeScript, Tailwind/PostCSS, React Thr
 
 ## Configure the site and deploy
 
-Edit [lib/publication-profile.ts](lib/publication-profile.ts) for branding, the researcher, academic links, manuscript title and path, domain, and book details. The DOI supplied for Zenodo remains inactive until its record can be verified. The scheduled launch is **1 January 2027 at 00:00 IST**.
+Edit [lib/publication-profile.ts](lib/publication-profile.ts) for branding, the researcher, academic links, manuscript title and path, domain, and book details. The DOI supplied for Zenodo remains inactive until its record can be verified. The scheduled launch is **1 February 2027 at 00:00 IST**.
 
 Place the public manuscript at `public/research/AFPI_Research_Paper_Parth_Angare.pdf`. Public covers and authorized previews can live under `public/books/`. Store an embargoed book in private Blob storage. The server reads the release clock and controls the actual download endpoint.
 

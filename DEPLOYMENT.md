@@ -33,7 +33,7 @@ The source includes the reviewed lockfile. Use `npm ci` for reproducible CI and 
 | `AFPI_BOOK_RELEASE_VERIFIED` | Server only | Explicit `true` after the author verifies the external destination. |
 | `AFPI_TEST_BASE_URL` | Local test configuration | Optional production-mode QA origin you control. |
 
-Configure the researcher, manuscript, profile links, covers, public preview, and fixed release instant in `lib/publication-profile.ts`. Keep full book files out of public assets. With private Blob, upload using PDF MIME type, connect the private store to the project, and verify the storage endpoint rejects unauthenticated requests. Launch requires midnight IST on 1 January 2027, equivalent to 18:30 UTC on 31 December 2026.
+Configure the researcher, manuscript, profile links, covers, public preview, and fixed release instant in `lib/publication-profile.ts`. Keep full book files out of public assets. With private Blob, upload using PDF MIME type, connect the private store to the project, and verify the storage endpoint rejects unauthenticated requests. Launch requires midnight IST on 1 February 2027, equivalent to 18:30 UTC on 31 January 2027.
 
 ## Domain and HTTPS
 

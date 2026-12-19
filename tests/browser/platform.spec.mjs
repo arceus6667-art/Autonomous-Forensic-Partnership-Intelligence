@@ -77,13 +77,13 @@ test('the architecture inspector works without WebGL', async ({ page }) => {
 });
 
 test('book page trusts the server release contract in a different visitor timezone', async ({ page }) => {
-  const launch = Date.parse('2027-01-01T00:00:00+05:30');
+  const launch = Date.parse('2027-02-01T00:00:00+05:30');
   await page.clock.install({ time: new Date(launch - 3_600_000) });
   await page.route('**/api/book-release/', route => route.fulfill({
     json: { state: 'scheduled', serverNow: launch - 3_600_000 },
   }));
   await page.goto('/book/');
-  await expect(page.getByText('Coming January 1, 2027')).toBeVisible();
+  await expect(page.getByText('Coming February 1, 2027')).toBeVisible();
   await expect(page.getByRole('link', { name: /Download Book|Read the Book/ })).toHaveCount(0);
   await page.unroute('**/api/book-release/');
   await page.route('**/api/book-release/', route => route.fulfill({ json: { state: 'missing', serverNow: launch } }));
@@ -134,7 +134,7 @@ test('the production server supplies security headers and an actual social image
   const release = await status.json();
   if (release.state === 'scheduled') {
     const download = await request.get('/api/book-release/download/', { maxRedirects: 0 });
-    if (Date.now() < Date.parse('2027-01-01T00:00:00+05:30')) expect(download.status()).toBe(404);
+    if (Date.now() < Date.parse('2027-02-01T00:00:00+05:30')) expect(download.status()).toBe(404);
   }
 });
 
